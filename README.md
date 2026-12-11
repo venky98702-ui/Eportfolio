@@ -1,6 +1,6 @@
 # Ambati Venkateswarlureddy - Portfolio
 
-https://venky-portfolio-five-sigma.vercel.app/
+https://portfolio-eta-snowy-34.vercel.app
 
 A modern, responsive personal portfolio website showcasing my profile, technical skills, education, leadership experience, awards, and recent projects.
 
