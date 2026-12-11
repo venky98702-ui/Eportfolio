@@ -198,11 +198,16 @@ h1.hi .l2{display:block;font-size:clamp(1.7rem,3.6vw,2.6rem);margin-top:8px;font
 .win{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--warn)}
 
 /* projects */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .card{--rx:0deg;--ry:0deg;--ty:0px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));transition:transform .25s ease,border-color .3s,box-shadow .3s}
 .card.active{border-color:var(--accent);box-shadow:0 24px 50px -26px var(--glow)}
 .thumb{position:relative;aspect-ratio:16/9;background:var(--thumb-bg);border-bottom:1px solid var(--line)}
+.thumb.photo{aspect-ratio:2.3/1}
 .thumb svg{display:block;width:100%;height:100%}
+.thumb-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:var(--thumb-bg)}
+.thumb.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,20,.08),transparent 42%,rgba(5,8,20,.38));pointer-events:none}
+.thumb.photo .thumb-photo{object-position:center top;filter:brightness(1.05)}
+.thumb-label{position:absolute;left:14px;bottom:12px;z-index:2;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.7)}
 .thumb .no{position:absolute;left:12px;top:10px;z-index:2;font-family:var(--font-mono);font-size:.72rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
 .card-b{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
 .card-b h3{font-size:1.02rem;font-weight:600}
@@ -381,7 +386,7 @@ footer{border-top:1px solid var(--line);padding-block:24px}
       <a class="btn btn-ghost" href="#journey" data-go="journey">Learn More About Me <svg class="ic"><use href="#i-user"/></svg></a>
     </div>
     <div class="stats rv">
-      <div class="stat"><span class="ico"><svg class="ic"><use href="#i-code"/></svg></span><div><b><span class="count" data-to="3">3</span></b><span class="t">Projects completed</span></div></div>
+      <div class="stat"><span class="ico"><svg class="ic"><use href="#i-code"/></svg></span><div><b><span class="count" data-to="4">4</span></b><span class="t">Projects completed</span></div></div>
       <div class="stat"><span class="ico"><svg class="ic"><use href="#i-brief"/></svg></span><div><b><span class="count" data-to="1">1</span></b><span class="t">AI internship</span></div></div>
       <div class="stat"><span class="ico"><svg class="ic"><use href="#i-trophy"/></svg></span><div><b><span class="count" data-to="4">4</span></b><span class="t">Events &amp; hackathons</span></div></div>
       <div class="stat"><span class="ico"><svg class="ic"><use href="#i-cap"/></svg></span><div><b><span class="count" data-to="96.6" data-dec="1">96.6</span>%</b><span class="t">Class XII score</span></div></div>
@@ -502,11 +507,25 @@ footer{border-top:1px solid var(--line);padding-block:24px}
           <div class="more"><button type="button" aria-expanded="false">View details <svg class="ic"><use href="#i-down"/></svg></button></div>
         </div>
       </article>
+      <article class="card rv">
+        <div class="thumb photo"><span class="no">04</span>
+          <img class="thumb-photo" src="assets/cctv-cameras.jpg" alt="Two outdoor CCTV cameras monitoring an area" loading="lazy">
+          <span class="thumb-label">AI VIDEO ANALYTICS</span>
+        </div>
+        <div class="card-b">
+          <h3>AI-Based Intelligent Video Analytics for Border Surveillance Using Existing CCTV Infrastructure</h3>
+          <p class="d">An AI-assisted platform that analyzes existing CCTV feeds to detect threats, monitor virtual zones, and manage incidents.</p>
+          <div class="chips"><span>React</span><span>Vite</span><span>Computer Vision</span><span>Video Analytics</span></div>
+          <div class="det"><div><ul><li>Designed to support real-time monitoring and incident response without replacing existing CCTV infrastructure.</li><li><a href="https://ibvap-ai-border-surveillance.vercel.app" target="_blank" rel="noopener noreferrer">Open the live project</a></li><li>Photo: Hustvedt, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> via <a href="https://commons.wikimedia.org/wiki/File:Three_Surveillance_cameras.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</li></ul></div></div>
+          <div class="more"><button type="button" aria-expanded="false">View details <svg class="ic"><use href="#i-down"/></svg></button></div>
+        </div>
+      </article>
     </div>
     <div class="dotsnav" id="dots" role="tablist" aria-label="Choose project">
       <button type="button" aria-label="Project 1" aria-current="true"></button>
       <button type="button" aria-label="Project 2"></button>
       <button type="button" aria-label="Project 3"></button>
+      <button type="button" aria-label="Project 4"></button>
     </div>
   </div>
 </section>
